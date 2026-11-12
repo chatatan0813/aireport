@@ -1,4 +1,5 @@
 import type { Divisi } from "@/lib/transform";
+import { divisiTelat, type DivisiTelat } from "../laporan-telat";
 
 export type RawDivision = {
   name: string;
@@ -7,6 +8,8 @@ export type RawDivision = {
   target: number;
   jumlahTransaksi?: number | null;
   jumlahPcs?: number | null;
+  /** Tanggal laporan harian terakhir (YYYY-MM-DD); saat ini hanya dikirim CBCST. */
+  laporanTerakhir?: string | null;
 };
 
 type DailyReportResponse = { from: string; to: string; divisions: RawDivision[] };
@@ -70,7 +73,7 @@ export function statusDivisi(name: string, d: RawDivision): string {
 
 export async function fetchLiveDivisi(
   rentang: { awal: string; akhir: string } = rentangBulanBerjalan()
-): Promise<{ divisi: Divisi[]; gagal: string[] }> {
+): Promise<{ divisi: Divisi[]; gagal: string[]; telat: DivisiTelat[] }> {
   const token = process.env.AIREPORT_LIVE_TOKEN;
   if (!token) throw new Error("AIREPORT_LIVE_TOKEN is not set");
 
@@ -113,5 +116,9 @@ export async function fetchLiveDivisi(
     };
   });
 
-  return { divisi, gagal };
+  // Dibandingkan ke hari ini (WIB), bukan ke akhir rentang: yang dicari adalah
+  // "staf belum input", terlepas dari bulan yang sedang dilihat.
+  const telat = divisiTelat(hasil.flat(), rentangBulanBerjalan().akhir);
+
+  return { divisi, gagal, telat };
 }

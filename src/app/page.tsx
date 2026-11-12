@@ -14,6 +14,7 @@ import SorotanTiles from "@/components/SorotanTiles";
 import type { SnapshotTerbaru, RiwayatEntri, PayrollEntri, PeriodeOption, Divisi } from "@/lib/transform";
 import { getPeriodeOptions, buildSnapshotForPeriode } from "@/lib/transform";
 import { formatTanggalIso } from "@/lib/tanggal";
+import type { DivisiTelat } from "@/lib/laporan-telat";
 
 type LaporanResponse = {
   snapshotTerbaru: SnapshotTerbaru | null;
@@ -25,6 +26,7 @@ type LaporanResponse = {
 type LiveResponse = {
   divisi: Divisi[];
   gagal: string[];
+  telat?: DivisiTelat[];
   awal: string;
   akhir: string;
 };
@@ -234,6 +236,19 @@ export default function DashboardPage() {
           {live && live.gagal.length > 0 && (
             <div className="rounded-lg bg-amber-950/40 px-4 py-2 text-sm text-amber-400 ring-1 ring-amber-900">
               Gagal ambil data dari: {live.gagal.join(", ")} — divisi terkait tidak masuk di bawah ini.
+            </div>
+          )}
+
+          {live && live.telat && live.telat.length > 0 && (
+            <div className="rounded-lg bg-amber-950/40 px-4 py-2 text-sm text-amber-400 ring-1 ring-amber-900">
+              <p className="font-medium">Laporan harian belum diinput — angka divisi berikut belum lengkap:</p>
+              <ul className="mt-1 list-disc pl-5">
+                {live.telat.map((t) => (
+                  <li key={t.nama}>
+                    {t.nama}: laporan terakhir {formatTanggalIso(t.laporanTerakhir)} ({t.hariTelat} hari lalu)
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
 

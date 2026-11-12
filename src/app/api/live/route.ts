@@ -10,8 +10,8 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: "Parameter bulan tidak valid" }, { status: 400 });
   }
   try {
-    const { divisi, gagal } = await fetchLiveDivisi(rentang);
-    return NextResponse.json({ divisi, gagal, awal: rentang.awal, akhir: rentang.akhir });
+    const { divisi, gagal, telat } = await fetchLiveDivisi(rentang);
+    return NextResponse.json({ divisi, gagal, telat, awal: rentang.awal, akhir: rentang.akhir });
   } catch (err) {
     console.error("GET /api/live failed:", err);
     return NextResponse.json({ error: "Gagal memuat data live, hubungi admin" }, { status: 500 });
