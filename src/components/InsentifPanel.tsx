@@ -353,9 +353,15 @@ export default function InsentifPanel() {
 
       {pesanError && <p className="text-rose-400">{pesanError}</p>}
 
+      {hasil?.catatan && (
+        <div className="print:hidden rounded-lg bg-slate-800/60 px-4 py-2 text-sm text-slate-300 ring-1 ring-slate-700">
+          Sumber: aplikasi HRD. {hasil.catatan}
+        </div>
+      )}
+
       {hasil && hasil.gagal.length > 0 && (
         <div className="print:hidden rounded-lg bg-amber-950/40 px-4 py-2 text-sm text-amber-400 ring-1 ring-amber-900">
-          Gagal ambil data dari: {hasil.gagal.join(", ")} — karyawan dari aplikasi itu belum masuk hitungan di bawah ini.
+          Gagal ambil data dari: {hasil.gagal.join(", ")} — angka insentif belum bisa ditampilkan.
         </div>
       )}
 
