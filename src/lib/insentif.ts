@@ -37,6 +37,7 @@ export type InsentifResponse = {
   bulan: string; // YYYY-MM
   groups: InsentifGroup[];
   gagal: string[];
+  catatan?: string; // dari HRD, mis. "Pratinjau: dokumen insentif bulan ini belum dibuat"
 };
 
 const NAMA_BULAN = [
